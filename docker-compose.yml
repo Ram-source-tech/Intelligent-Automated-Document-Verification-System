@@ -1,0 +1,16 @@
+services:
+  api:
+    build: ./backend
+    ports: ["8000:8000"]
+    volumes:
+      - ./backend/storage:/app/storage
+      - ./backend/documind.db:/app/documind.db
+    environment:
+      - DATABASE_URL=sqlite:///./documind.db
+      - OLLAMA_ENABLED=${OLLAMA_ENABLED:-false}
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen2.5:3b}
+  web:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on: [api]

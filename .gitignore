@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.tsbuildinfo
+.env
+*.db
+backend/storage/*
+!backend/storage/.gitkeep
+playwright-report/
+test-results/

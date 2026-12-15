@@ -1,0 +1,3 @@
+# Optional semantic retrieval upgrades:
+sentence-transformers
+faiss-cpu
